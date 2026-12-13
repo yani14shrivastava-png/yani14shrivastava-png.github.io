@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice papers</title>
+<style>
+:root{
+  --page:#f4f5f6; --white:#ffffff; --ink:#16191d; --ink-2:#5c6570; --ink-4:#9aa3ad;
+  --hairline:#e3e6e9; --accent:#0f7b6c; --accent-soft:#eaf3f1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--page); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.shell{max-width:720px;margin:0 auto;padding:16px 14px 44px}
+.card{background:var(--white);border:1px solid var(--hairline);border-radius:16px;padding:20px 16px 24px;box-shadow:0 1px 2px rgba(16,24,32,.05)}
+
+.hd-title{margin:0;font-size:25px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.hd-fact{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+.hd-intro{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.caption{margin:16px 0 0;font-size:12.5px;letter-spacing:.01em;color:var(--ink-4)}
+.back{display:inline-block;margin:0 0 14px;font-size:14px;color:var(--ink-2);text-decoration:none}
+.back:hover{color:var(--ink)}
+.closing{margin:22px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-4)}
+
+.papers{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.paper{border:1px solid var(--hairline);border-radius:12px;padding:16px 14px;display:flex;flex-direction:column;gap:6px}
+.paper-title{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.paper-fact{margin:0;font-size:13px;color:var(--ink-2)}
+.paper-intro{margin:2px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.paper-actions{margin-top:10px}
+
+.hw-quiz{display:flex;flex-direction:column;gap:22px;margin-top:20px}
+.hw-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 8px;font-size:13px;color:var(--ink-2)}
+.hw-count{font-weight:600;color:var(--ink)}
+.hw-bar{height:6px;border-radius:999px;background:var(--hairline);overflow:hidden}
+.hw-bar-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+
+.hw-question{margin:0;font-size:20px;line-height:1.45;font-weight:600;letter-spacing:-.01em}
+.hw-note{margin:-10px 0 0;font-size:14px;color:var(--ink-2)}
+.hw-blank{display:inline-block;min-width:66px;border-bottom:2px solid var(--ink-4);margin:0 4px;transform:translateY(-2px)}
+
+.hw-options{display:flex;flex-direction:column;gap:10px}
+.hw-tf{display:flex;gap:10px}
+
+.hw-option{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 16px;border:1px solid var(--hairline);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:16px;line-height:1.35;text-align:left;cursor:pointer}
+.hw-option:hover{border-color:var(--ink-4)}
+.hw-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hw-option.is-selected{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.hw-option:disabled{cursor:default}
+.hw-option:disabled:not(.is-selected){color:var(--ink-2)}
+.hw-tf .hw-option{justify-content:center;font-weight:600;font-size:17px}
+.hw-key{flex:none;width:20px;text-align:center;font-weight:600;opacity:.75}
+.hw-label{min-width:0}
+.hw-used{flex:none;margin-left:auto;padding-left:10px;font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-4)}
+
+.hw-fields{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.hw-field{display:flex;align-items:center;gap:10px}
+.hw-num{box-sizing:border-box;width:108px;height:60px;padding:0 10px;border:1px solid var(--hairline);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:24px;font-weight:600;text-align:center}
+.hw-num:focus{border-color:var(--accent);outline:none}
+.hw-num:disabled{color:var(--ink-2);background:var(--page)}
+.hw-unit{font-size:16px;color:var(--ink-2)}
+.hw-rupee{font-size:24px;font-weight:600}
+.hw-text{box-sizing:border-box;width:100%;height:60px;padding:0 16px;border:1px solid var(--hairline);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:20px;font-weight:600}
+.hw-text::placeholder{font-weight:400;color:var(--ink-4)}
+.hw-text:focus{border-color:var(--accent);outline:none}
+.hw-text:disabled{color:var(--ink-2);background:var(--page)}
+
+.hw-feedback{padding:14px 16px;border:1px solid var(--hairline);border-radius:10px;font-size:15px;line-height:1.5}
+.hw-feedback strong{font-weight:600}
+.hw-feedback.is-right{border-color:var(--accent);background:var(--accent-soft)}
+.hw-feedback.is-right strong{color:var(--accent)}
+.hw-feedback p{margin:8px 0 0;color:var(--ink-2)}
+
+.hw-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:1px solid transparent;border-radius:10px;font:inherit;font-size:16px;font-weight:600;padding:14px 20px;min-height:50px;cursor:pointer;background:var(--accent);color:var(--white)}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default;filter:none}
+.btn.secondary{background:var(--white);color:var(--ink);border-color:var(--ink-4)}
+.btn.ghost{background:transparent;color:var(--ink-2);border-color:transparent;padding-left:6px;padding-right:6px;font-weight:500}
+.btn.ghost:hover{color:var(--ink)}
+.btn.small{font-size:15px;padding:11px 16px;min-height:44px}
+
+.hw-score{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.hw-sub{margin:6px 0 0;font-size:15px;color:var(--ink-2)}
+.hw-parts{list-style:none;margin:18px 0 0;padding:0}
+.hw-part{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--hairline);font-size:14px}
+.hw-part:last-child{border-bottom:1px solid var(--hairline)}
+.hw-part-title{color:var(--ink-2)}
+.hw-part-score{flex:none;font-weight:600}
+.hw-review{list-style:none;margin:18px 0 0;padding:0}
+.hw-row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--hairline);font-size:14px;line-height:1.4}
+.hw-row:last-child{border-bottom:1px solid var(--hairline)}
+.hw-row-id{color:var(--ink-2)}
+.hw-row-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hw-row-given{color:var(--ink);word-break:break-word}
+.hw-row-mark{color:var(--ink-2);font-size:13px}
+.hw-row.is-right .hw-row-mark{color:var(--accent)}
+.summary{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.summary .hw-actions{margin-top:4px}
+.hw-next{margin:0;font-size:14px;color:var(--ink-2)}
+.hw-next a{color:var(--accent);font-weight:600;text-decoration:none}
+.hw-next a:hover{text-decoration:underline}
+
+@media (max-width:380px){
+  .hw-question{font-size:18px}
+  .hw-num{width:88px;height:56px;font-size:22px}
+  .hw-text{height:56px;font-size:18px}
+  .hd-title{font-size:22px}
+}
+@media (min-width:768px){
+  .shell{padding:28px 24px 60px}
+  .card{padding:28px 26px 32px}
+  .hw-quiz,.hw-score,.hw-sub,.hw-parts,.hw-review{max-width:680px}
+}
+</style>
+</head>
+<body>
+<main class="shell" id="app"></main>
+<script>
+var PAPERS = [{"slug":"maths","title":"Measurement homework","fact":"9 December · 20 questions","intro":"One question at a time. Nothing is timed, and you can stop whenever you need a break.","summaryTitle":"Measurement homework, 9 December","family":"parts","showParts":false,"questions":[{"id":"A1","answerLabel":"5 m 49 cm","solution":"27 m 45 cm is 2,745 cm. 2,745 ÷ 5 = 549 cm, which is 5 m 49 cm.","prompt":"What is 27 m 45 cm ÷ 5?","part":"A","kind":"mcq","options":["5 m 49 cm","5 m 45 cm","6 m 49 cm","5 m 94 cm"],"answer":"a","letters":"abcd"},{"id":"A2","answerLabel":"92 L","solution":"11 L 500 mL is 11.5 L. 11.5 × 8 = 92 L.","prompt":"What is 11 L 500 mL × 8?","part":"A","kind":"mcq","options":["88 L","90 L","92 L","96 L"],"answer":"c","letters":"abcd"},{"id":"A3","answerLabel":"6 hours 15 minutes","solution":"3 h 40 min + 2 h 35 min = 5 h 75 min. 75 minutes is 1 hour 15 minutes, so the answer is 6 hours 15 minutes.","prompt":"What is 3 hours 40 minutes + 2 hours 35 minutes?","part":"A","kind":"mcq","options":["5 hours 75 minutes","6 hours 15 minutes","6 hours 25 minutes","5 hours 15 minutes"],"answer":"b","letters":"abcd"},{"id":"A4","answerLabel":"2 kg 450 g","solution":"5,200 g − 2,750 g = 2,450 g, which is 2 kg 450 g.","prompt":"What is 5 kg 200 g − 2 kg 750 g?","part":"A","kind":"mcq","options":["2 kg 450 g","2 kg 550 g","3 kg 450 g","3 kg 550 g"],"answer":"a","letters":"abcd"},{"id":"A5","answerLabel":"₹423","solution":"245 + 178 = 423.","prompt":"What is ₹245 + ₹178?","part":"A","kind":"mcq","options":["₹413","₹423","₹433","₹443"],"answer":"b","letters":"abcd"},{"id":"B1","answerLabel":"4 kg 200 g","solution":"16,800 g ÷ 4 = 4,200 g, which is 4 kg 200 g.","prompt":"16 kg 800 g ÷ 4 = ___ kg ___ g","part":"B","kind":"pair","fields":[{"unit":"kg","answer":4},{"unit":"g","answer":200}]},{"id":"B2","answerLabel":"6 hours 20 minutes","solution":"2 h 45 min + 3 h 35 min = 5 h 80 min. 80 minutes is 1 hour 20 minutes, so the answer is 6 hours 20 minutes.","prompt":"2 hours 45 minutes + 3 hours 35 minutes = ___ hours ___ minutes","part":"B","kind":"pair","fields":[{"unit":"hours","answer":6},{"unit":"minutes","answer":20}]},{"id":"B3","answerLabel":"4 hours 35 minutes","solution":"Borrow 1 hour: 7 h 80 min − 3 h 45 min = 4 h 35 min.","prompt":"8 hours 20 minutes − 3 hours 45 minutes = ___ hours ___ minutes","part":"B","kind":"pair","fields":[{"unit":"hours","answer":4},{"unit":"minutes","answer":35}]},{"id":"B4","answerLabel":"₹623","solution":"375 + 248 = 623.","prompt":"₹375 + ₹248 = ₹___","part":"B","kind":"money","fields":[{"unit":"","answer":623}]},{"id":"B5","answerLabel":"₹535","solution":"1,000 − 465 = 535.","prompt":"₹1,000 − ₹465 = ₹___","part":"B","kind":"money","fields":[{"unit":"","answer":535}]},{"id":"C1","answerLabel":"True","solution":"15,000 g − 6,750 g = 8,250 g, which is 8 kg 250 g.","prompt":"15 kg − 6 kg 750 g = 8 kg 250 g.","part":"C","kind":"tf","answer":"true"},{"id":"C2","answerLabel":"True","solution":"250 cm × 6 = 1,500 cm, which is 15 m.","prompt":"2 m 50 cm × 6 = 15 m.","part":"C","kind":"tf","answer":"true"},{"id":"C3","answerLabel":"True","solution":"4,500 mL + 2,500 mL = 7,000 mL, which is 7 L.","prompt":"4,500 mL + 2,500 mL = 7 L.","part":"C","kind":"tf","answer":"true"},{"id":"C4","answerLabel":"True","solution":"850 − 275 = 575.","prompt":"₹850 − ₹275 = ₹575.","part":"C","kind":"tf","answer":"true"},{"id":"C5","answerLabel":"True","solution":"24,600 g ÷ 6 = 4,100 g, which is 4 kg 100 g.","prompt":"24 kg 600 g ÷ 6 = 4 kg 100 g.","part":"C","kind":"tf","answer":"true"},{"id":"D1","answerLabel":"4 kg 50 g","solution":"32 kg 400 g is 32,400 g. 32,400 ÷ 8 = 4,050 g, which is 4 kg 50 g.","prompt":"A bag contains 32 kg 400 g of flour. The flour is divided equally into 8 bags. How much flour is in each bag?","part":"D","kind":"pair","fields":[{"unit":"kg","answer":4},{"unit":"g","answer":50}]},{"id":"D2","answerLabel":"6 hours 25 minutes","solution":"2 h 50 min + 3 h 35 min = 5 h 85 min. 85 minutes is 1 hour 25 minutes, so the total is 6 hours 25 minutes.","prompt":"A student studies for 2 hours 50 minutes in the morning and 3 hours 35 minutes in the evening. Find the total study time.","part":"D","kind":"pair","fields":[{"unit":"hours","answer":6},{"unit":"minutes","answer":25}]},{"id":"D3","answerLabel":"3 hours 35 minutes","solution":"6 h 20 min − 2 h 45 min = 3 h 35 min.","prompt":"A programme lasts 6 hours 20 minutes. If 2 hours 45 minutes have passed, how much time remains?","part":"D","kind":"pair","fields":[{"unit":"hours","answer":3},{"unit":"minutes","answer":35}]},{"id":"D4","answerLabel":"₹1,160","solution":"685 + 475 = 1,160.","prompt":"A customer buys a school bag for ₹685 and shoes for ₹475. Find the total cost.","part":"D","kind":"money","fields":[{"unit":"","answer":1160}]},{"id":"D5","answerLabel":"₹725","solution":"2,000 − 1,275 = 725.","prompt":"A person has ₹2,000 and spends ₹1,275 on shopping. How much money is left?","part":"D","kind":"money","fields":[{"unit":"","answer":725}]}],"partTitleFor":{"A":"Part A · Multiple choice","B":"Part B · Fill in the blanks","C":"Part C · True or false","D":"Part D · Answer the questions"},"parts":[{"key":"A","title":"Part A · Multiple choice"},{"key":"B","title":"Part B · Fill in the blanks"},{"key":"C","title":"Part C · True or false"},{"key":"D","title":"Part D · Answer the questions"}]},{"slug":"computer","title":"Computer worksheet","fact":"9 December · 50 questions · 50 marks","intro":"One question at a time. Nothing is timed, and you can stop whenever you need a break. Parts I and III take a typed word; the rest is tap and check.","summaryTitle":"Computer worksheet, 9 December","family":"parts","showParts":true,"questions":[{"id":"I1","answerLabel":"spreadsheet","solution":"A spreadsheet is the computer version of a sheet of paper with rows and columns.","prompt":"A ______________ is an electronic sheet made on a computer.","part":"I","kind":"text","accept":["spreadsheet","spreadsheet","excelsheet"]},{"id":"I2","answerLabel":"rows","solution":"Rows run across the sheet and columns run down it.","prompt":"A spreadsheet is like a big table consisting of ______________ and columns.","part":"I","kind":"text","accept":["rows","row"]},{"id":"I3","answerLabel":"MS Excel","solution":"MS Excel is the spreadsheet program in MS Office.","prompt":"We use ______________ to make a spreadsheet.","part":"I","kind":"text","accept":["msexcel","excel","microsoftexcel"]},{"id":"I4","answerLabel":"presentations","solution":"PowerPoint makes presentations; its pages are called slides.","prompt":"MS PowerPoint is used to create ______________.","part":"I","kind":"text","accept":["presentations","presentation"]},{"id":"I5","answerLabel":"slides","solution":"Each page of a presentation is one slide.","prompt":"A presentation consists of different ______________.","part":"I","kind":"text","accept":["slides","slide"]},{"id":"I6","answerLabel":"Open","solution":"File then Open brings back a presentation you saved earlier.","prompt":"The ______________ option is used to open an already saved presentation.","part":"I","kind":"text","accept":["open"]},{"id":"I7","answerLabel":"pictures","solution":"Pictures, shapes, charts and clip art can all go into a slide.","prompt":"We can insert ______________ into a slide to make it attractive.","part":"I","kind":"text","accept":["pictures","picture","images","image","picturesandimages","clipart","photos","graphics","shapes"]},{"id":"I8","answerLabel":"computers","solution":"The Internet is a huge collection of computers and networks joined together.","prompt":"The Internet is a huge collection of ______________.","part":"I","kind":"text","accept":["computers","computer","networks","computernetworks","computersandnetworks","information"]},{"id":"I9","answerLabel":"electronic","solution":"E-mail is short for electronic mail.","prompt":"E-mail stands for ______________ mail.","part":"I","kind":"text","accept":["electronic"]},{"id":"I10","answerLabel":"WAN (Wide Area Network)","solution":"Computers in different cities are joined by a WAN, a Wide Area Network.","prompt":"Connecting computers in different cities is called ______________.","part":"I","kind":"text","accept":["wan","wideareanetwork"]},{"id":"II1","answerLabel":"True","solution":"That is the definition of a spreadsheet.","prompt":"A spreadsheet is an electronic sheet made on a computer.","part":"II","kind":"tf","answer":"true"},{"id":"II2","answerLabel":"True","solution":"Excel is spreadsheet software.","prompt":"MS Excel is used to create spreadsheets.","part":"II","kind":"tf","answer":"true"},{"id":"II3","answerLabel":"True","solution":"Rows run across, columns run down.","prompt":"A spreadsheet consists of rows and columns.","part":"II","kind":"tf","answer":"true"},{"id":"II4","answerLabel":"True","solution":"PowerPoint is made for presentations.","prompt":"MS PowerPoint is used to create presentations.","part":"II","kind":"tf","answer":"true"},{"id":"II5","answerLabel":"False","solution":"A presentation can hold text, pictures, charts, sound and video.","prompt":"A presentation can contain only text.","part":"II","kind":"tf","answer":"false"},{"id":"II6","answerLabel":"True","solution":"A saved file can be opened again with File then Open.","prompt":"We can save a presentation and open it later.","part":"II","kind":"tf","answer":"true"},{"id":"II7","answerLabel":"True","solution":"Slide Show fills the screen so an audience can see the slides.","prompt":"Slide Show view is used to present slides to an audience.","part":"II","kind":"tf","answer":"true"},{"id":"II8","answerLabel":"True","solution":"The Internet joins computers and networks all over the world.","prompt":"The Internet is a network of computers connected throughout the world.","part":"II","kind":"tf","answer":"true"},{"id":"II9","answerLabel":"True","solution":"LAN is short for Local Area Network.","prompt":"LAN stands for Local Area Network.","part":"II","kind":"tf","answer":"true"},{"id":"II10","answerLabel":"False","solution":"A cyber cafe charges money for computer and Internet use.","prompt":"Cyber Café provides Internet facilities free of cost.","part":"II","kind":"tf","answer":"false"},{"id":"III1","answerLabel":"Spreadsheet","solution":"It is the computer version of a paper sheet with rows and columns.","prompt":"An electronic sheet made on a computer.","part":"III","kind":"text","accept":["spreadsheet","excelsheet"]},{"id":"III2","answerLabel":"MS Excel","solution":"Excel is the spreadsheet software in MS Office.","prompt":"The software used to create a spreadsheet.","part":"III","kind":"text","accept":["msexcel","excel","microsoftexcel"]},{"id":"III3","answerLabel":"Cell","solution":"Where a row meets a column is one cell.","prompt":"The box where data is entered.","part":"III","kind":"text","accept":["cell"]},{"id":"III4","answerLabel":"MS PowerPoint","solution":"PowerPoint is the presentation software in MS Office.","prompt":"The software used to create presentations.","part":"III","kind":"text","accept":["mspowerpoint","powerpoint","microsoftpowerpoint","ppt"]},{"id":"III5","answerLabel":"Title slide","solution":"The title slide comes first and carries the topic and the name.","prompt":"The first slide used to introduce a topic.","part":"III","kind":"text","accept":["titleslide"]},{"id":"III6","answerLabel":"Theme","solution":"A theme gives every slide the same ready-made look.","prompt":"The ready-made design used to make slides attractive.","part":"III","kind":"text","accept":["theme","themes","design","slidedesign","template"]},{"id":"III7","answerLabel":"Internet","solution":"It joins computers and networks across the world.","prompt":"The worldwide network connecting computers and computer networks.","part":"III","kind":"text","accept":["internet","theinternet"]},{"id":"III8","answerLabel":"LAN (Local Area Network)","solution":"A small network inside one room or building is a LAN.","prompt":"The network connecting computers within the same room or building.","part":"III","kind":"text","accept":["lan","localareanetwork"]},{"id":"III9","answerLabel":"WAN (Wide Area Network)","solution":"A network spread across cities is a WAN.","prompt":"The network connecting computers in different cities.","part":"III","kind":"text","accept":["wan","wideareanetwork"]},{"id":"III10","answerLabel":"Cyber café","solution":"People pay to use computers and the Internet there.","prompt":"A public place where people can access computers and the Internet by paying money.","part":"III","kind":"text","accept":["cybercafe","internetcafe","cyber"]},{"id":"IV1","answerLabel":"b) Rows and columns","solution":"Rows go across and columns go down, and together they make the sheet.","prompt":"A spreadsheet is made up of:","part":"IV","kind":"mcq","options":["Pages and pictures","Rows and columns","Slides and pictures","Files and folders"],"answer":"b","letters":"abcdefghij"},{"id":"IV2","answerLabel":"a) Cell","solution":"You click a cell and type, and the data goes into that cell.","prompt":"Where do we enter data in a spreadsheet?","part":"IV","kind":"mcq","options":["Cell","Printer","Title bar","Mouse"],"answer":"a","letters":"abcdefghij"},{"id":"IV3","answerLabel":"a) File name","solution":"Save As asks for a name for the file and where to keep it.","prompt":"What do we enter in the Save As dialog box?","part":"IV","kind":"mcq","options":["File name","Computer name","Printer name","Mouse name"],"answer":"a","letters":"abcdefghij"},{"id":"IV4","answerLabel":"a) Slides","solution":"A presentation is a set of slides.","prompt":"A presentation is made up of:","part":"IV","kind":"mcq","options":["Slides","Folders","Keyboards","Printers"],"answer":"a","letters":"abcdefghij"},{"id":"IV5","answerLabel":"a) New Slide","solution":"New Slide adds the next slide to the presentation.","prompt":"Which option is used to add another slide?","part":"IV","kind":"mcq","options":["New Slide","New Folder","Print","Exit"],"answer":"a","letters":"abcdefghij"},{"id":"IV6","answerLabel":"b) Title Slide","solution":"The title slide comes first and introduces the topic.","prompt":"Which slide is generally used to introduce a presentation?","part":"IV","kind":"mcq","options":["Last Slide","Title Slide","Blank Page","Picture Slide"],"answer":"b","letters":"abcdefghij"},{"id":"IV7","answerLabel":"a) Chart","solution":"A chart shows numbers as bars, lines or slices.","prompt":"Which feature is used to display information graphically?","part":"IV","kind":"mcq","options":["Chart","Keyboard","Mouse","Speaker"],"answer":"a","letters":"abcdefghij"},{"id":"IV8","answerLabel":"c) Router","solution":"A router sends data from one network to another.","prompt":"Which device helps information reach the target computer?","part":"IV","kind":"mcq","options":["Keyboard","Mouse","Router","Monitor"],"answer":"c","letters":"abcdefghij"},{"id":"IV9","answerLabel":"b) A protocol","solution":"TCP/IP is the set of rules computers use to talk over the Internet.","prompt":"What is TCP/IP?","part":"IV","kind":"mcq","options":["A computer game","A protocol","A search engine","A website"],"answer":"b","letters":"abcdefghij"},{"id":"IV10","answerLabel":"a) Google Chrome","solution":"Chrome opens web pages. Excel, Paint and Notepad do other work.","prompt":"Which of the following is a web browser?","part":"IV","kind":"mcq","options":["Google Chrome","MS Excel","MS Paint","Notepad"],"answer":"a","letters":"abcdefghij"},{"id":"V1","answerLabel":"f) Used to create spreadsheets","solution":"Excel is the spreadsheet software.","prompt":"MS Excel","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"f","letters":"abcdefghij"},{"id":"V2","answerLabel":"g) Horizontal arrangement of cells","solution":"A row runs across the sheet.","prompt":"Row","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"g","letters":"abcdefghij"},{"id":"V3","answerLabel":"h) Information entered in a spreadsheet","solution":"Data is the information you type into the sheet.","prompt":"Data","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"h","letters":"abcdefghij"},{"id":"V4","answerLabel":"i) Used to save a file with a name","solution":"Save As saves the file under a name you choose.","prompt":"Save As","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"i","letters":"abcdefghij"},{"id":"V5","answerLabel":"j) Software used to create presentations","solution":"PowerPoint is the presentation software.","prompt":"MS-PowerPoint","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"j","letters":"abcdefghij"},{"id":"V6","answerLabel":"a) Ready-made design for slides","solution":"A theme is a ready-made design for slides.","prompt":"Theme","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"a","letters":"abcdefghij"},{"id":"V7","answerLabel":"b) Displays a presentation to an audience","solution":"Slide Show shows the slides to an audience.","prompt":"Slide Show","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"b","letters":"abcdefghij"},{"id":"V8","answerLabel":"c) Public place to access Internet","solution":"A cyber cafe is a public place where people pay to use computers and the Internet.","prompt":"Cyber Café","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"c","letters":"abcdefghij"},{"id":"V9","answerLabel":"d) Electronic mail","solution":"E-mail is electronic mail.","prompt":"E-mail","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"d","letters":"abcdefghij"},{"id":"V10","answerLabel":"e) Face-to-face conversation online","solution":"Video conferencing is a face-to-face talk over the Internet.","prompt":"Video Conferencing","part":"V","kind":"match","options":["Ready-made design for slides","Displays a presentation to an audience","Public place to access Internet","Electronic mail","Face-to-face conversation online","Used to create spreadsheets","Horizontal arrangement of cells","Information entered in a spreadsheet","Used to save a file with a name","Software used to create presentations"],"answer":"e","letters":"abcdefghij"}],"partTitleFor":{"I":"Part I · Fill in the blanks","II":"Part II · True or false","III":"Part III · Name the following","IV":"Part IV · Multiple choice","V":"Part V · Match the following"},"parts":[{"key":"I","title":"Part I · Fill in the blanks"},{"key":"II","title":"Part II · True or false"},{"key":"III","title":"Part III · Name the following"},{"key":"IV","title":"Part IV · Multiple choice"},{"key":"V","title":"Part V · Match the following"}]},{"slug":"decimals","title":"Decimals practice","fact":"Paper 1 of 3 · 10 questions · about 15 minutes","intro":"Ten questions on decimals, one at a time, with nothing timed and a short break after question 5.","summaryTitle":"Math practice 1: decimals, 9 December","family":"flat","showParts":false,"questions":[{"id":"1","answerLabel":"0.3","solution":"Three tenths means 3 in the tenths place, so 0.3.","prompt":"Write 3 tenths as a decimal.","kind":"num","splitBlank":true,"value":0.3,"decimalSlip":true},{"id":"2","answerLabel":"0.7","solution":"Five tenths and two tenths make seven tenths, so 0.7.","prompt":"0.5 + 0.2 = ___","kind":"num","splitBlank":true,"value":0.7,"decimalSlip":true},{"id":"3","answerLabel":"0.6","solution":"0.6 is six tenths. 0.45 is only four tenths and five hundredths, so 0.6 is greater.","prompt":"Which is greater, 0.6 or 0.45?","kind":"num","splitBlank":true,"value":0.6},{"id":"4","answerLabel":"3.8","solution":"Five tenths and three tenths make eight tenths. 2 and 1 make 3. So 3.8.","prompt":"2.5 + 1.3 = ___","kind":"num","splitBlank":true,"value":3.8,"decimalSlip":true},{"id":"5","answerLabel":"2.5","solution":"Eight tenths take away three tenths is five tenths. 4 take away 2 is 2. So 2.5.","prompt":"4.8 - 2.3 = ___","kind":"num","splitBlank":true,"value":2.5,"decimalSlip":true},{"id":"6","answerLabel":"0.07","solution":"Seven hundredths puts 7 in the hundredths place, so 0.07.","prompt":"Write 7 hundredths as a decimal.","kind":"num","splitBlank":true,"value":0.07,"decimalSlip":true},{"id":"7","answerLabel":"0.1","solution":"One tenth is 0.1.","prompt":"Write 1/10 as a decimal.","kind":"num","splitBlank":true,"value":0.1,"decimalSlip":true},{"id":"8","answerLabel":"6","solution":"Four tenths and six tenths make one whole, so the answer is 6.0, which is 6.","prompt":"3.4 + 2.6 = ___","kind":"num","splitBlank":true,"value":6,"decimalSlip":true},{"id":"9","answerLabel":"0.2, 0.5, 0.9","solution":"Two tenths is smallest, then five tenths, then nine tenths.","prompt":"Write these in order, smallest first: 0.9, 0.2, 0.5","note":"Type all three numbers, separated by commas.","kind":"seq","splitBlank":true,"values":[0.2,0.5,0.9]},{"id":"10","answerLabel":"Rs 7.75","solution":"Fifty paise and twenty five paise make seventy five paise, and 5 and 2 make 7. So Rs 7.75.","prompt":"Rs 5.50 + Rs 2.25 = Rs ___","kind":"num","splitBlank":true,"value":7.75,"decimalSlip":true}],"next":{"slug":"measurement","label":"Paper 2, measurement"},"topic":"Decimals"},{"slug":"measurement","title":"Measurement practice","fact":"Paper 2 of 3 · 10 questions · about 15 minutes","intro":"Ten questions on length, weight and volume, one at a time, with nothing timed and a short break after question 5.","summaryTitle":"Math practice 2: measurement, 9 December","family":"flat","showParts":false,"questions":[{"id":"1","answerLabel":"100 cm","solution":"One metre is 100 centimetres.","prompt":"1 metre = ___ cm","kind":"num","splitBlank":true,"value":100},{"id":"2","answerLabel":"1000 g","solution":"One kilogram is 1000 grams.","prompt":"1 kg = ___ g","kind":"num","splitBlank":true,"value":1000},{"id":"3","answerLabel":"1000 ml","solution":"One litre is 1000 millilitres.","prompt":"1 litre = ___ ml","kind":"num","splitBlank":true,"value":1000},{"id":"4","answerLabel":"500 ml","solution":"250 and 250 make 500 millilitres, which is half a litre.","prompt":"250 ml + 250 ml = ___ ml","kind":"num","splitBlank":true,"value":500},{"id":"5","answerLabel":"A bucket","solution":"A bucket is much bigger than a cup.","prompt":"Which holds more water, a bucket or a cup?","kind":"text","splitBlank":true,"accept":["bucket","abucket"]},{"id":"6","answerLabel":"5 kg","solution":"Two kilograms and three kilograms make five kilograms.","prompt":"2 kg + 3 kg = ___ kg","kind":"num","splitBlank":true,"value":5},{"id":"7","answerLabel":"1000 m","solution":"One kilometre is 1000 metres.","prompt":"1 km = ___ m","kind":"num","splitBlank":true,"value":1000},{"id":"8","answerLabel":"1 litre","solution":"Two litres take away one litre leaves one litre.","prompt":"A bottle has 2 litres of juice. 1 litre is drunk. How much is left? ___ litre","kind":"num","splitBlank":true,"value":1},{"id":"9","answerLabel":"1 kg","solution":"500 grams and 500 grams make 1000 grams, and 1000 grams is one kilogram.","prompt":"500 g + 500 g = ___ kg","kind":"num","splitBlank":true,"value":1},{"id":"10","answerLabel":"300 cm","solution":"Each metre is 100 centimetres, so three metres is 300 centimetres.","prompt":"3 m = ___ cm","kind":"num","splitBlank":true,"value":300}],"next":{"slug":"temperature","label":"Paper 3, temperature and time"},"topic":"Measurement"},{"slug":"temperature","title":"Temperature and time practice","fact":"Paper 3 of 3 · 10 questions · about 15 minutes","intro":"Ten questions on temperature and time, one at a time, with nothing timed and a short break after question 5.","summaryTitle":"Math practice 3: temperature and time, 9 December","family":"flat","showParts":false,"questions":[{"id":"1","answerLabel":"100","solution":"Water boils at 100 degrees Celsius.","prompt":"Water boils at ___ degrees Celsius.","kind":"num","splitBlank":true,"value":100},{"id":"2","answerLabel":"0","solution":"Water freezes at 0 degrees Celsius.","prompt":"Water freezes at ___ degrees Celsius.","kind":"num","splitBlank":true,"value":0},{"id":"3","answerLabel":"37","solution":"A healthy body stays at about 37 degrees Celsius.","prompt":"Normal body temperature is about ___ degrees Celsius.","kind":"num","splitBlank":true,"value":37},{"id":"4","answerLabel":"Thermometer","solution":"A thermometer measures temperature. A clock measures time and a scale measures weight.","prompt":"We measure temperature with a ___","note":"Type thermometer, clock or scale.","kind":"text","splitBlank":true,"accept":["thermometer"]},{"id":"5","answerLabel":"Hot","solution":"40 degrees is well above body temperature, so it is hot.","prompt":"It is 40 degrees Celsius outside. Is it hot or cold?","kind":"text","splitBlank":true,"accept":["hot"]},{"id":"6","answerLabel":"60","solution":"One hour is 60 minutes.","prompt":"1 hour = ___ minutes","kind":"num","splitBlank":true,"value":60},{"id":"7","answerLabel":"24","solution":"One day is 24 hours.","prompt":"1 day = ___ hours","kind":"num","splitBlank":true,"value":24},{"id":"8","answerLabel":"10:45","solution":"15 minutes and 30 minutes make 45 minutes, so the time is 10:45.","prompt":"What time is it 30 minutes after 10:15?","note":"Type the time, like 10:15.","kind":"text","splitBlank":true,"accept":["1045"]},{"id":"9","answerLabel":"7","solution":"One week is 7 days.","prompt":"1 week = ___ days","kind":"num","splitBlank":true,"value":7},{"id":"10","answerLabel":"1 hour","solution":"From 10:15 to 11:15 is exactly one hour.","prompt":"The exam runs from 10:15 to 11:15. How long is it? ___ hour","kind":"num","splitBlank":true,"value":1}],"topic":"Temperature and time"}];
+
+var app = document.getElementById('app');
+var bySlug = {};
+PAPERS.forEach(function (p) { bySlug[p.slug] = p; });
+
+var state = { slug: null, results: {}, index: 0, finished: false, draft: null };
+
+function h(tag, attrs) {
+  var node = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function (key) {
+      var value = attrs[key];
+      if (value === null || value === undefined || value === false) return;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.slice(0, 2) === 'on') node.addEventListener(key.slice(2).toLowerCase(), value);
+      else node.setAttribute(key, value);
+    });
+  }
+  for (var i = 2; i < arguments.length; i++) {
+    var kid = arguments[i];
+    if (kid === null || kid === undefined || kid === false) continue;
+    if (Array.isArray(kid)) {
+      kid.forEach(function (k) {
+        if (k === null || k === undefined || k === false) return;
+        node.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+      });
+    } else {
+      node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+    }
+  }
+  return node;
+}
+
+function resultsFor(slug) {
+  if (!state.results[slug]) state.results[slug] = {};
+  return state.results[slug];
+}
+
+function answeredCount(slug) {
+  var r = resultsFor(slug);
+  return Object.keys(r).length;
+}
+
+/* ---------- answer checking ---------- */
+
+function toNumber(value) {
+  var cleaned = String(value === undefined || value === null ? '' : value).replace(/[,\s₹]/g, '');
+  if (!cleaned) return NaN;
+  var n = Number(cleaned);
+  return isFinite(n) ? n : NaN;
+}
+
+function numbersIn(value) {
+  var found = String(value === undefined || value === null ? '' : value).match(/-?\d+(?:\.\d+)?/g);
+  return found ? found.map(Number) : [];
+}
+
+function normalise(value) {
+  return String(value === undefined || value === null ? '' : value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+function editDistance(a, b) {
+  var rows = a.length + 1;
+  var cols = b.length + 1;
+  var grid = [];
+  for (var i = 0; i < rows; i++) {
+    grid.push([]);
+    for (var j = 0; j < cols; j++) grid[i].push(i === 0 ? j : j === 0 ? i : 0);
+  }
+  for (var r = 1; r < rows; r++) {
+    for (var c = 1; c < cols; c++) {
+      var cost = a[r - 1] === b[c - 1] ? 0 : 1;
+      grid[r][c] = Math.min(grid[r - 1][c] + 1, grid[r][c - 1] + 1, grid[r - 1][c - 1] + cost);
+    }
+  }
+  return grid[rows - 1][cols - 1];
+}
+
+function textVerdict(q, value) {
+  var typed = normalise(value);
+  if (!typed) return { right: false, close: false };
+  var accepted = q.accept || [];
+  if (accepted.indexOf(typed) >= 0) return { right: true, close: false };
+  var close = accepted.some(function (candidate) {
+    return candidate.length >= 4 && editDistance(candidate, typed) <= 2;
+  });
+  return { right: false, close: close };
+}
+
+function flatVerdict(q, value) {
+  var typed = String(value === undefined || value === null ? '' : value).trim();
+  if (!typed) return { right: false, close: false };
+
+  if (q.kind === 'num') {
+    var found = numbersIn(typed);
+    var typedNumber = found[0];
+    if (typedNumber === undefined || q.value === undefined) return { right: false, close: false };
+    if (Math.abs(typedNumber - q.value) < 1e-9) return { right: true, close: false };
+    if (q.decimalSlip && q.value !== 0) {
+      var ratio = typedNumber / q.value;
+      if (Math.abs(ratio - 10) < 1e-9 || Math.abs(ratio - 0.1) < 1e-9) return { right: false, close: true };
+    }
+    return { right: false, close: false };
+  }
+
+  var numbers = numbersIn(typed);
+  var wanted = q.values || [];
+  var exact = numbers.length === wanted.length && numbers.every(function (n, i) {
+    return Math.abs(n - wanted[i]) < 1e-9;
+  });
+  if (exact) return { right: true, close: false };
+  var sameNumbers = numbers.length === wanted.length && wanted.every(function (w) {
+    return numbers.some(function (n) { return Math.abs(n - w) < 1e-9; });
+  });
+  return { right: false, close: sameNumbers };
+}
+
+function verdict(q, given) {
+  if (q.kind === 'mcq' || q.kind === 'match' || q.kind === 'tf') {
+    return { right: given.choice === q.answer, close: false };
+  }
+  if (q.kind === 'pair' || q.kind === 'money') {
+    var fields = q.fields || [];
+    var right = fields.every(function (field, i) { return toNumber(given['f' + i]) === field.answer; });
+    return { right: right, close: false };
+  }
+  if (q.kind === 'text') return textVerdict(q, given.answer);
+  return flatVerdict(q, given.answer);
+}
+
+function isComplete(q, given) {
+  if (q.kind === 'mcq' || q.kind === 'match' || q.kind === 'tf') return Boolean(given.choice);
+  if (q.kind === 'pair' || q.kind === 'money') {
+    return (q.fields || []).every(function (_, i) {
+      return String(given['f' + i] === undefined ? '' : given['f' + i]).trim() !== '';
+    });
+  }
+  return String(given.answer === undefined || given.answer === null ? '' : given.answer).trim() !== '';
+}
+
+function givenText(q, given) {
+  if (!given) return '';
+  if (q.kind === 'mcq' || q.kind === 'match') {
+    var chosen = given.choice || '';
+    if (!chosen) return '';
+    var index = q.letters.indexOf(chosen);
+    return index >= 0 ? chosen + ') ' + q.options[index] : '';
+  }
+  if (q.kind === 'tf') return given.choice === 'true' ? 'True' : given.choice === 'false' ? 'False' : '';
+  if (q.kind === 'money') {
+    var n = toNumber(given.f0);
+    return isFinite(n) ? '₹' + n.toLocaleString('en-IN') : '';
+  }
+  if (q.kind === 'pair') {
+    return (q.fields || []).map(function (field, i) {
+      var value = String(given['f' + i] === undefined ? '' : given['f' + i]).trim();
+      return value ? value + ' ' + field.unit : '';
+    }).filter(Boolean).join(' ');
+  }
+  return String(given.answer === undefined || given.answer === null ? '' : given.answer).trim();
+}
+
+function closeHint(q) {
+  if (q.kind === 'seq') return 'Check the order.';
+  if (q.kind === 'num') return 'Check where the decimal point goes.';
+  return 'Check the spelling and have another go.';
+}
+
+/* ---------- scoring ---------- */
+
+function scoreOf(paper, results) {
+  var firstTry = 0;
+  var inAll = 0;
+  paper.questions.forEach(function (q) {
+    var entry = results[q.id];
+    if (entry && entry.status === 'right') {
+      inAll += 1;
+      if (entry.tries === 1) firstTry += 1;
+    }
+  });
+  return { firstTry: firstTry, inAll: inAll };
+}
+
+function summaryText(paper, results) {
+  var score = scoreOf(paper, results);
+  var total = paper.questions.length;
+  var lines = [paper.summaryTitle];
+  lines.push('Right first time: ' + score.firstTry + ' of ' + total);
+  if (score.inAll !== score.firstTry) lines.push('Right after a second try: ' + score.inAll + ' of ' + total);
+  lines.push('');
+  paper.questions.forEach(function (q) {
+    var entry = results[q.id];
+    var mine = givenText(q, entry && entry.given);
+    if (!entry || entry.status === 'skipped') lines.push(q.id + ': not answered');
+    else if (entry.status === 'right') lines.push(q.id + ': ' + mine + ' (right)');
+    else lines.push(q.id + ': ' + mine + ' (answer: ' + q.answerLabel + ')');
+  });
+  return lines.join('\n');
+}
+
+/* ---------- copy ---------- */
+
+function copyText(text, button) {
+  function done() {
+    var original = button.textContent;
+    button.textContent = 'Copied';
+    window.setTimeout(function () { button.textContent = original; }, 1800);
+  }
+  function fallback() {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', 'readonly');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); done(); } catch (e) { button.textContent = 'Press and hold to copy'; }
+    document.body.removeChild(area);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+/* ---------- views ---------- */
+
+function buildHeader(paper) {
+  return h('header', null,
+    h('h1', { class: 'hd-title', text: paper.title }),
+    h('p', { class: 'hd-fact', text: paper.fact }),
+    h('p', { class: 'hd-intro', text: paper.intro })
+  );
+}
+
+function buildLanding() {
+  function makeItems(papers) {
+    return papers.map(function (paper) {
+      var done = answeredCount(paper.slug);
+      var started = done > 0;
+      return h('li', { class: 'paper' },
+        h('p', { class: 'paper-title', text: paper.title }),
+        h('p', { class: 'paper-fact', text: paper.fact }),
+        h('p', { class: 'paper-intro', text: paper.intro }),
+        h('div', { class: 'paper-actions' },
+          h('a', {
+            class: 'btn small' + (started ? ' secondary' : ''),
+            href: '#/paper/' + paper.slug,
+            style: 'display:inline-block;text-decoration:none',
+            text: started ? 'Continue' : 'Start'
+          })
+        )
+      );
+    });
+  }
+
+  var school = PAPERS.filter(function (paper) { return paper.slug === 'maths' || paper.slug === 'computer'; });
+  var practice = PAPERS.filter(function (paper) { return paper.slug === 'decimals' || paper.slug === 'measurement' || paper.slug === 'temperature'; });
+
+  return h('div', { class: 'card' },
+    h('h1', { class: 'hd-title', text: 'Practice papers' }),
+    h('p', { class: 'hd-fact', text: 'Practice papers · NIOS B' }),
+    h('p', { class: 'hd-intro', text: 'Nothing is timed. You can stop whenever you need a break, and come back to any paper later.' }),
+    h('p', { class: 'caption', text: 'Prepared by Yani Shrivastava' }),
+    h('section', { class: 'paper-section' },
+      h('h2', { class: 'section-title', text: 'Given by school' }),
+      h('ul', { class: 'papers' }, makeItems(school))
+    ),
+    h('section', { class: 'paper-section' },
+      h('h2', { class: 'section-title', text: 'Our own practice papers' }),
+      h('ul', { class: 'papers' }, makeItems(practice))
+    ),
+    h('p', { class: 'closing', text: 'Your answers stay on the page you are on and are not sent anywhere. At the end of a paper, tap Copy my answers to share them.' })
+  );
+}
+
+function buildPrompt(question) {
+  if (question.splitBlank) {
+    var parts = question.prompt.split('___');
+    if (parts.length > 1) {
+      var kids = [];
+      parts.forEach(function (part, i) {
+        if (part) kids.push(part);
+        if (i < parts.length - 1) kids.push(h('span', { class: 'hw-blank', 'aria-hidden': 'true' }));
+      });
+      return h('p', { class: 'hw-question' }, kids);
+    }
+  }
+  return h('p', { class: 'hw-question', text: question.prompt });
+}
+
+function setGiven(key, value) {
+  state.draft.given[key] = value;
+}
+
+function buildQuestion(paper, question, index) {
+  var total = paper.questions.length;
+  var draft = state.draft;
+  var given = draft.given;
+  var tries = draft.tries || 0;
+  var status = draft.status;
+  var checked = status === 'right' || status === 'revealed';
+  var complete = isComplete(question, given);
+  var isLast = index === total - 1;
+
+  var meta = h('div', { class: 'hw-meta' },
+    h('span', { class: 'hw-count', text: 'Question ' + (index + 1) + ' of ' + total }),
+    h('span', { text: paper.partTitleFor ? (paper.partTitleFor[question.part] || '') : paper.topic })
+  );
+
+  var bar = h('div', { class: 'hw-bar', 'aria-hidden': 'true' },
+    h('div', { class: 'hw-bar-fill', style: 'width:' + Math.round(((index + 1) / total) * 100) + '%' })
+  );
+
+  var body = [];
+  body.push(buildPrompt(question));
+
+  if (question.kind === 'match') {
+    body.push(h('p', { class: 'hw-note', text: 'Tap the line from the list that goes with it.' }));
+  } else if (question.note) {
+    body.push(h('p', { class: 'hw-note', text: question.note }));
+  }
+
+  if (question.kind === 'mcq' || question.kind === 'match') {
+    var takenLetters = {};
+    if (question.kind === 'match') {
+      var results = resultsFor(paper.slug);
+      paper.questions.forEach(function (other) {
+        if (other.part !== question.part || other.id === question.id) return;
+        var entry = results[other.id];
+        var chosen = entry && entry.given && entry.given.choice;
+        if (chosen) takenLetters[chosen] = true;
+      });
+    }
+    var options = question.options.map(function (label, optionIndex) {
+      var key = question.letters[optionIndex];
+      var selected = given.choice === key;
+      var kids = [h('span', { class: 'hw-key', text: key }), h('span', { class: 'hw-label', text: label })];
+      if (question.kind === 'match' && takenLetters[key] && !selected) {
+        kids.push(h('span', { class: 'hw-used', text: 'used' }));
+      }
+      return h('button', {
+        type: 'button',
+        class: 'hw-option' + (selected ? ' is-selected' : ''),
+        'aria-pressed': selected ? 'true' : 'false',
+        disabled: checked,
+        onclick: function () { setGiven('choice', key); paint(); }
+      }, kids);
+    });
+    body.push(h('div', { class: 'hw-options' }, options));
+  }
+
+  if (question.kind === 'tf') {
+    body.push(h('div', { class: 'hw-tf' },
+      [{ key: 'true', label: 'True' }, { key: 'false', label: 'False' }].map(function (option) {
+        var selected = given.choice === option.key;
+        return h('button', {
+          type: 'button',
+          class: 'hw-option' + (selected ? ' is-selected' : ''),
+          'aria-pressed': selected ? 'true' : 'false',
+          disabled: checked,
+          onclick: function () { setGiven('choice', option.key); paint(); }
+        }, h('span', { class: 'hw-label', text: option.label }));
+      })
+    ));
+  }
+
+  if (question.kind === 'pair' || question.kind === 'money') {
+    var fieldNodes = question.fields.map(function (field, fieldIndex) {
+      var input = h('input', {
+        class: 'hw-num',
+        type: 'text',
+        inputmode: 'numeric',
+        autocomplete: 'off',
+        'aria-label': field.unit || 'rupees',
+        value: given['f' + fieldIndex] === undefined ? '' : given['f' + fieldIndex],
+        disabled: checked
+      });
+      input.addEventListener('input', function (event) {
+        setGiven('f' + fieldIndex, event.target.value);
+        var checkButton = document.getElementById('check-btn');
+        if (checkButton) checkButton.disabled = !isComplete(question, given);
+      });
+      input.addEventListener('keydown', function (event) { if (event.key === 'Enter') check(); });
+      var kids = [];
+      if (question.kind === 'money') kids.push(h('span', { class: 'hw-rupee', text: '₹' }));
+      kids.push(input);
+      if (field.unit) kids.push(h('span', { class: 'hw-unit', text: field.unit }));
+      return h('label', { class: 'hw-field' }, kids);
+    });
+    body.push(h('div', { class: 'hw-fields' }, fieldNodes));
+  }
+
+  if (question.kind === 'text' || question.kind === 'num' || question.kind === 'seq') {
+    var textInput = h('input', {
+      class: 'hw-text',
+      type: 'text',
+      autocomplete: 'off',
+      autocapitalize: 'none',
+      autocorrect: 'off',
+      spellcheck: 'false',
+      inputmode: question.kind === 'num' ? 'decimal' : 'text',
+      placeholder: 'Type your answer',
+      'aria-label': 'Your answer',
+      value: given.answer === undefined ? '' : given.answer,
+      disabled: checked
+    });
+    textInput.addEventListener('input', function (event) {
+      setGiven('answer', event.target.value);
+      var checkButton = document.getElementById('check-btn');
+      if (checkButton) checkButton.disabled = !isComplete(question, given);
+    });
+    textInput.addEventListener('keydown', function (event) { if (event.key === 'Enter') check(); });
+    body.push(h('div', { class: 'hw-fields' }, textInput));
+  }
+
+  if (status === 'right') {
+    body.push(h('div', { class: 'hw-feedback is-right', role: 'status' },
+      h('strong', { text: 'That is right.' }), ' ', question.answerLabel));
+  }
+  if (status === 'wrong') {
+    var close = verdict(question, given).close;
+    body.push(h('div', { class: 'hw-feedback', role: 'status' },
+      h('strong', { text: close ? 'So close.' : 'Not quite.' }), ' ',
+      close ? closeHint(question) : 'Have another go.'));
+  }
+  if (status === 'revealed') {
+    body.push(h('div', { class: 'hw-feedback', role: 'status' },
+      h('strong', { text: 'The answer is ' + question.answerLabel + '.' }),
+      h('p', { text: question.solution })));
+  }
+
+  var actions = [];
+  if (!checked) {
+    actions.push(h('button', {
+      id: 'check-btn',
+      type: 'button',
+      class: 'btn',
+      disabled: !complete,
+      onclick: check
+    }, 'Check answer'));
+  } else {
+    actions.push(h('button', {
+      type: 'button',
+      class: 'btn',
+      onclick: function () {
+        if (isLast) { state.finished = true; paint(); }
+        else { state.index = index + 1; startQuestion(paper, index + 1); paint(); }
+      }
+    }, isLast ? 'See how I did' : 'Next question'));
+  }
+  if (!checked && tries >= 1) {
+    actions.push(h('button', {
+      type: 'button',
+      class: 'btn secondary',
+      onclick: function () {
+        state.draft.tries = Math.max(tries, 1);
+        state.draft.status = 'revealed';
+        saveEntry(paper, question);
+        paint();
+      }
+    }, 'Show me the answer'));
+  }
+  if (!checked) {
+    actions.push(h('button', { type: 'button', class: 'btn ghost', onclick: function () { skip(paper, index); } }, 'Skip for now'));
+  }
+  if (index > 0) {
+    actions.push(h('button', {
+      type: 'button',
+      class: 'btn ghost',
+      onclick: function () { state.index = index - 1; startQuestion(paper, index - 1); paint(); }
+    }, 'Back'));
+  }
+  body.push(h('div', { class: 'hw-actions' }, actions));
+
+  return h('div', { class: 'hw-quiz' }, h('div', null, meta, bar), body);
+}
+
+function saveEntry(paper, question) {
+  var results = resultsFor(paper.slug);
+  results[question.id] = {
+    given: Object.assign({}, state.draft.given),
+    tries: state.draft.tries || 0,
+    status: state.draft.status
+  };
+}
+
+function check() {
+  var paper = bySlug[state.slug];
+  var question = paper.questions[state.index];
+  var complete = isComplete(question, state.draft.given);
+  if (!complete) return;
+  var status = state.draft.status;
+  if (status === 'right' || status === 'revealed') return;
+  var nextTries = (state.draft.tries || 0) + 1;
+  var right = verdict(question, state.draft.given).right;
+  state.draft.tries = nextTries;
+  state.draft.status = right ? 'right' : nextTries >= 2 ? 'revealed' : 'wrong';
+  saveEntry(paper, question);
+  paint();
+}
+
+function skip(paper, index) {
+  state.draft.status = 'skipped';
+  saveEntry(paper, paper.questions[index]);
+  if (index === paper.questions.length - 1) { state.finished = true; paint(); }
+  else { state.index = index + 1; startQuestion(paper, index + 1); paint(); }
+}
+
+function startQuestion(paper, index) {
+  var results = resultsFor(paper.slug);
+  var question = paper.questions[index];
+  var saved = results[question.id];
+  state.draft = {
+    given: saved ? Object.assign({}, saved.given) : {},
+    tries: saved ? saved.tries : 0,
+    status: saved ? saved.status : undefined
+  };
+}
+
+function buildSummary(paper) {
+  var results = resultsFor(paper.slug);
+  var total = paper.questions.length;
+  var score = scoreOf(paper, results);
+  var skipped = paper.questions.filter(function (q) {
+    var entry = results[q.id];
+    return !entry || entry.status === 'skipped';
+  }).length;
+
+  var nodes = [];
+  nodes.push(h('p', { class: 'hw-score', text: score.firstTry + ' of ' + total + ' right first time.' }));
+  if (score.inAll !== score.firstTry) {
+    nodes.push(h('p', { class: 'hw-sub', text: 'And ' + score.inAll + ' of ' + total + ' right in all, after a second try.' }));
+  }
+
+  if (paper.showParts && paper.parts) {
+    nodes.push(h('ul', { class: 'hw-parts' }, paper.parts.map(function (part) {
+      var items = paper.questions.filter(function (q) { return q.part === part.key; });
+      var right = items.filter(function (q) {
+        var entry = results[q.id];
+        return entry && entry.status === 'right';
+      }).length;
+      return h('li', { class: 'hw-part' },
+        h('span', { class: 'hw-part-title', text: part.title }),
+        h('span', { class: 'hw-part-score', text: right + ' of ' + items.length }));
+    })));
+  }
+
+  nodes.push(h('ul', { class: 'hw-review' }, paper.questions.map(function (q) {
+    var entry = results[q.id];
+    var mine = givenText(q, entry && entry.given);
+    var mark = !entry || entry.status === 'skipped'
+      ? 'Not answered'
+      : entry.status === 'right' ? 'Right' : 'Answer: ' + q.answerLabel;
+    var rowKids = [];
+    if (mine) rowKids.push(h('span', { class: 'hw-row-given', text: mine }));
+    rowKids.push(h('span', { class: 'hw-row-mark', text: mark }));
+    return h('li', { class: 'hw-row' + (entry && entry.status === 'right' ? ' is-right' : '') },
+      h('span', { class: 'hw-row-id', text: q.id }),
+      h('span', { class: 'hw-row-body' }, rowKids));
+  })));
+
+  var copyButton = h('button', { type: 'button', class: 'btn' }, 'Copy my answers');
+  copyButton.addEventListener('click', function () { copyText(summaryText(paper, results), copyButton); });
+
+  var actions = [copyButton];
+  if (skipped > 0) {
+    actions.push(h('button', {
+      type: 'button',
+      class: 'btn secondary',
+      onclick: function () {
+        var next = paper.questions.findIndex(function (q) {
+          var entry = results[q.id];
+          return !entry || entry.status === 'skipped';
+        });
+        state.index = next >= 0 ? next : 0;
+        state.finished = false;
+        startQuestion(paper, state.index);
+        paint();
+      }
+    }, 'Answer the ' + skipped + ' I skipped'));
+  }
+  actions.push(h('button', {
+    type: 'button',
+    class: 'btn ghost',
+    onclick: function () {
+      state.index = paper.questions.length - 1;
+      state.finished = false;
+      startQuestion(paper, state.index);
+      paint();
+    }
+  }, 'Back to the questions'));
+  actions.push(h('button', {
+    type: 'button',
+    class: 'btn ghost',
+    onclick: function () {
+      state.results[paper.slug] = {};
+      state.index = 0;
+      state.finished = false;
+      startQuestion(paper, 0);
+      paint();
+    }
+  }, 'Start again'));
+
+  nodes.push(h('div', { class: 'hw-actions' }, actions));
+
+  if (paper.next) {
+    nodes.push(h('p', { class: 'hw-next' },
+      'Next: ',
+      h('a', { href: '#/paper/' + paper.next.slug, text: paper.next.label })));
+  }
+
+  return h('div', { class: 'summary' }, nodes);
+}
+
+function buildPaper(paper) {
+  var body = state.finished
+    ? buildSummary(paper)
+    : buildQuestion(paper, paper.questions[state.index], state.index);
+
+  return h('div', { class: 'card' },
+    h('a', { class: 'back', href: '#/' }, '← All papers'),
+    buildHeader(paper),
+    h('p', { class: 'caption', text: 'Prepared by Yani Shrivastava' }),
+    body,
+    h('p', { class: 'closing', text: 'Your answers stay on this page and are not sent anywhere. Tap Copy my answers at the end to share them.' })
+  );
+}
+
+function paint() {
+  var node = state.slug ? buildPaper(bySlug[state.slug]) : buildLanding();
+  app.replaceChildren(node);
+  if (state.slug && !state.finished) window.scrollTo(0, 0);
+}
+
+function enterPaper(slug) {
+  var paper = bySlug[slug];
+  if (!paper) { state.slug = null; paint(); return; }
+  if (state.slug !== slug) {
+    var results = resultsFor(slug);
+    var next = paper.questions.findIndex(function (q) { return !results[q.id]; });
+    if (next >= 0) {
+      state.index = next;
+      state.finished = false;
+    } else {
+      state.index = 0;
+      state.finished = Object.keys(results).length === paper.questions.length;
+    }
+  }
+  state.slug = slug;
+  if (!state.finished) startQuestion(paper, state.index);
+  paint();
+}
+
+function route() {
+  var match = /^#\/paper\/([a-z0-9-]+)$/.exec(window.location.hash || '');
+  if (match && bySlug[match[1]]) enterPaper(match[1]);
+  else { state.slug = null; paint(); }
+}
+
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
